@@ -258,6 +258,13 @@ west build -b nucleo_h753zi . -- -DDIAG_SKIP_CODEGEN=ON -DDIAG_DOIP_ONLY_BUILD=O
 west flash
 ```
 
+**Rerun the check over a real TAP** (after a pin bump, say): `python3 scripts/tap_check.py`.
+It builds with `boards/native_sim_doip.conf` + `boards/native_sim_doip_tap.conf`, runs the ECU and a
+tester in `unshare -rn` (no sudo), and checks routing activation, SecurityAccess, DoorLockAll,
+WindowCalibrate with 100+ reads interleaved, `19 02` and `11 01`. Needs `west`, a Zephyr SDK, `ip`
+and `pip install xaloqi-tester`. The loopback-only conf above cannot do this: it has one IPv4 slot
+and no static address.
+
 **Confirmed on `native_sim`**: boots and runs correctly (`UDS stack ready:
 7 DIDs 2 DTCs`, DoIP listening on port 13400).
 
