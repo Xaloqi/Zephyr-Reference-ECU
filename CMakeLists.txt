@@ -367,6 +367,8 @@ if(DIAG_SECURE_BOOT_BUILD)
         # image-policy digest check above
         ${DIAG_ROOT}/platform/uds_sha256.c
         ${DIAG_ROOT}/platform/uds_mcuboot_image.c
+        # The image policy behind the Zephyr binding above [EDS#319]
+        ${DIAG_ROOT}/platform/uds_mcuboot_image_policy.c
     )
     target_compile_definitions(app PRIVATE DIAG_SECURE_BOOT_BUILD=1)
 endif()
