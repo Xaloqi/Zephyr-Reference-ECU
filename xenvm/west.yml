@@ -26,7 +26,7 @@ manifest:
 
     - name: EDS
       remote: xaloqi
-      revision: b549bc31c82956fd08dc9e74b04fbae7d7a9a2f7   # v1.33.0
+      revision: 3644b6a8c7f1764addbec41cf83740bdfe6f8baa   # v1.33.1
       path: modules/xaloqi-eds
 
     # The virtio-can driver for the CAN variant (xenvm/run.sh can). An ordinary
