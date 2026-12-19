@@ -15,6 +15,8 @@ SA, TA = 0x0E00, 0xE400          # tester / ECU logical addresses
 REQUESTS = (b"\x3e\x00", b"\x22\xf1\x90", b"\x10\x03", b"\x27\x01", b"\x27\x01")
 
 
+# 0x02 = the DoIP protocol version EDS sends by default. A server supports one version only
+# (ISO 13400-2 DoIP-195, EDS#777): if the image is built with another, change it here too.
 def frame(ptype, payload):
     return struct.pack(">BBHI", 0x02, 0xFD, ptype, len(payload)) + payload
 

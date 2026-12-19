@@ -32,6 +32,8 @@ ECU_IP, HOST_IP, PORT = "192.0.2.1", "192.0.2.2", 13400
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
+# 0x02 = the DoIP protocol version EDS sends by default. A server supports one version only
+# (ISO 13400-2 DoIP-195, EDS#777): if the image is built with another, change it here too.
 def frame(ptype, payload):
     return struct.pack(">BBHI", 0x02, 0xFD, ptype, len(payload)) + payload
 
