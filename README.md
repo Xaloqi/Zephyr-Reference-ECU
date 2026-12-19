@@ -244,6 +244,13 @@ application's monitor tick), and the DoIP thread posts its requests to it.
 This repo's CAN build has not moved onto it, so an image still has one
 transport; EDS's `examples/dual_transport_ecu` is the CAN + DoIP reference.
 
+**DoIP protocol version.** The image uses EDS's default, version byte 0x02. An EDS server supports exactly one
+version (ISO 13400-2 DoIP-195, [`EDS#777`](https://github.com/Xaloqi/EDS/issues/777)) and refuses any other with a
+header NACK, so everything that talks to this image must send 0x02: the DoIP guest's own probes
+(`scripts/tap_check.py`, `scripts/doip_flash.py`, `xenvm/harness/doip_probe.py`) hard-code it, and so does a tester at
+its default. If you build the image with `CONFIG_EDS_DOIP_PROTOCOL_VERSION=3` or `4`, change the version byte in those
+probes (and in the tester) to the same value, or they are refused. This repo does not do that build today.
+
 ```bash
 # native_sim (loopback only — reachable from inside the process, not the
 # host; a disclosed, pre-existing Zephyr/native_sim limitation, not
