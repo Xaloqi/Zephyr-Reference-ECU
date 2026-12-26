@@ -39,7 +39,7 @@ actuations model the kind of commands a real BCM receives.
 | **DTCs** | 2 |
 | **Routines** | 3 (2 application, 1 CDA-interop-only) |
 | **Transport** | CAN/ISO-TP and DoIP — see [Run it on a board](#run-it-on-a-board) and [DoIP and secure boot](#doip-and-secure-boot) |
-| **RTOS** | Zephyr v3.7.0 |
+| **RTOS** | Zephyr v3.7 LTS (`v3.7-branch` commit `f59f0907`, the one EDS v1.37.0 pins) |
 
 ### DIDs
 
@@ -387,7 +387,7 @@ at 1.7 ms, then every 100 ms (101.8, 201.9, 302.0, 402.0), final `71 01 F0 F0 0A
 Zephyr 4.4.1 `xenvm`), all in a container, and boots them under QEMU. A dom0less driver
 domain (DomD) creates DomZ from SoDeV's `domz.cfg`, backs its virtio-net and
 virtio-rng, and runs a DoIP tester against it. The script needs Docker only and ends
-in PASS or FAIL. The NUCLEO builds above stay on Zephyr v3.7.0; this variant has its
+in PASS or FAIL. The NUCLEO builds above stay on the Zephyr v3.7 LTS; this variant has its
 own manifest, [xenvm/west.yml](xenvm/west.yml).
 
 `xenvm/run.sh can` is the CAN variant: DomZ (this ECU's CAN build) on a CAN bus that DomD
