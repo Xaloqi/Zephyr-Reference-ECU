@@ -10,14 +10,16 @@ manifest:
   projects:
     - name: zephyr
       remote: zephyrproject-rtos
-      revision: v3.7.0
+      # v3.7-branch, the commit EDS v1.37.0 pins (v3.7.3-rc1 + 343 commits): the TCP
+      # and IPv6 advisory fixes EDS's CHANGELOG names are in no v3.7 point release yet.
+      revision: f59f0907367704a47b483b0109d1e232ec82fadf
       path: zephyr
       import:
         file: west.yml
 
     - name: EDS
       remote: xaloqi
-      revision: v1.36.0
+      revision: v1.37.0
       path: modules/xaloqi-eds
 
   self:

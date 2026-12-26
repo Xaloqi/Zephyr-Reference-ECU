@@ -1,6 +1,6 @@
 # West manifest for the xenvm (Xen guest) variants ONLY (DoIP and CAN).
 #
-# The NUCLEO build stays on Zephyr v3.7.0 (../west.yml). This variant needs
+# The NUCLEO build stays on the Zephyr v3.7 LTS (../west.yml). This variant needs
 # Zephyr v4.4.1, the exact SHA SoDeV's DomZ pins, and SDK 1.0.1. Nothing from
 # Zephyr's own west.yml is imported: the xenvm board needs no HAL module.
 #
@@ -26,7 +26,7 @@ manifest:
 
     - name: EDS
       remote: xaloqi
-      revision: 869ff14fd5f888d7c0904ba00d7126caaa62700e   # v1.36.0
+      revision: 3ef0cf56d64ee4224b6ece570a07959f0a7ba0e4   # v1.37.0
       path: modules/xaloqi-eds
 
     # The virtio-can driver for the CAN variant (xenvm/run.sh can). An ordinary
