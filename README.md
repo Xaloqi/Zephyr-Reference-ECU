@@ -39,7 +39,7 @@ actuations model the kind of commands a real BCM receives.
 | **DTCs** | 2 |
 | **Routines** | 3 (2 application, 1 CDA-interop-only) |
 | **Transport** | CAN/ISO-TP and DoIP — see [Run it on a board](#run-it-on-a-board) and [DoIP and secure boot](#doip-and-secure-boot) |
-| **RTOS** | Zephyr v3.7 LTS (`v3.7-branch` commit `f59f0907`, the one EDS v1.38.0 pins) |
+| **RTOS** | Zephyr v3.7 LTS (`v3.7-branch` commit `f59f0907`, the one EDS v1.39.0 pins) |
 
 ### DIDs
 
